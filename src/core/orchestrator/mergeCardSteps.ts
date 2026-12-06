@@ -59,7 +59,7 @@ export type MergeCardWalk = {
 const SUPPLIER_WORDS: Record<MergeCardSupplier, string> = {
   crewmate: "you",
   reviewer:
-    "the independent reviewer, through the first mate: report the gap, then call show_merge_card again once it is recorded",
+    "the independent reviewer: report the gap; the host returns your report to your open review, and the first mate starts a review when none is open; call show_merge_card again once its read is recorded",
   "first-mate":
     "the first mate: report under the five headings; it clears the wait and tells you when to call show_merge_card again",
   captain: "the captain: report it as a blocker",

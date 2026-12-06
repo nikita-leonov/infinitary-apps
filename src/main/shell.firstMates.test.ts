@@ -12,7 +12,11 @@ import { type FirstMatesView, OWN_FIRST_MATE } from "@shared/firstMates";
 import { HOME_UPDATE_STATUS } from "@shared/homeUpdate";
 import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "@shared/ipc";
-import { DEFAULT_LAYOUT } from "@shared/preferences";
+import {
+  DEFAULT_LAYOUT,
+  DEFAULT_SHELL_PREFERENCES,
+  type ShellPreferences,
+} from "@shared/preferences";
 import type { StandbyViews } from "@shared/standby";
 import { describe, expect, it, vi } from "vitest";
 import { ownCards } from "../../tests/helpers/firstMatesOwnWords";
@@ -113,6 +117,35 @@ describe("several first mates on one computer", () => {
     const again = shell(air.joined.folder());
     await again.shell.start();
     expect(again.shell.firstMatesView().shown).toBe(id);
+  });
+
+  // INF-9845, from review INF-9815's S3: beside its own first mate, the window lists that first
+  // mate's own styles and themes, but Remove went to the shown one, and that one's look reached it.
+  it("keeps the window's own list, Remove and look with its own first mate while another is shown", async () => {
+    const pro = await otherMac();
+    const air = used();
+    await air.shell.start();
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    // MacBook Pro's link keeps a look of its own, started from MacBook Pro's (Light, 125%).
+    await air.until(() => air.pushes.some((push) => push.channel === "inf:shell:preferences"));
+    const removal = { kind: "theme", id: "own-moss" } as const;
+    expect(await air.shell.dispatch("inf:settings:own-list:remove", [removal])).toEqual({
+      ownCore: "inf:settings:own-list:remove",
+    });
+    expect(await air.shell.dispatch("inf:settings:own-list:get", [])).toEqual({
+      ownCore: "inf:settings:own-list:get",
+    });
+    expect(pro.asked).not.toContain("inf:settings:own-list:remove");
+    air.own.core.events.emit("inf:shell:preferences", DEFAULT_SHELL_PREFERENCES);
+    const own = air.own.core.services.preferences.get().appearance;
+    const looks = air.pushes.filter((push) => push.channel === "inf:shell:preferences");
+    expect(looks.map((push) => (push.payload as ShellPreferences).appearance)).toEqual(
+      looks.map(() => own),
+    );
+    expect(await air.shell.dispatch("inf:shell:preferences", [])).toEqual(
+      air.shell.preferences.get(),
+    );
   });
 
   it("says whether a join keeps the others, as the join then does: not at an untouched first launch, and once its own first mate was used", async () => {

@@ -46,7 +46,7 @@ import { type OwnedRun, sameRun } from "./runCommand";
 import { OwnLookOver, SwitchablePreferences } from "./shellLooks";
 import { ShellTailscale } from "./shellTailscale";
 import { LocalWindow, type LocalWindowOptions } from "./view/localWindow";
-import { OWN_LOOK, VIEW_PUSHES, ViewBackend, type ViewBackendOptions } from "./view/viewBackend";
+import { VIEW_PUSHES, ViewBackend, type ViewBackendOptions, WINDOW_LOOK } from "./view/viewBackend";
 import { sizeCommands } from "./windowSize";
 
 /**
@@ -518,9 +518,11 @@ export class Shell {
     const mode = this.mode;
     if (!mode) throw new Error("Infinitary is still starting.");
     // Another first mate shown: its requests go over its link, but for this
-    // computer's one look, which its own first mate keeps.
-    if (mode.kind === "home" && mode.shown && !OWN_LOOK.has(channel))
+    // computer's one look and the own list it shows, which its own first mate keeps.
+    if (mode.kind === "home" && mode.shown && !WINDOW_LOOK.has(channel))
       return mode.shown.view.dispatch(channel, rawArgs, viewer);
+    if (mode.kind === "home" && mode.shown && channel === "inf:shell:preferences")
+      return this.preferences.get() as InvokeResponse<C>;
     if (mode.kind === "home")
       return mode.window
         ? mode.window.dispatch(channel, rawArgs, viewer)
@@ -1346,7 +1348,17 @@ export class Shell {
    */
   private ownPush(channel: PushChannel, payload: unknown): void {
     if (this.showsAnother() && FIRST_MATE_PUSHES.has(channel)) return;
-    this.options.broadcast(channel, payload);
+    this.options.broadcast(channel, this.windowPush(channel, payload));
+  }
+
+  /**
+   * Beside this computer's own first mate, the window's look is `OwnLookOver`'s
+   * whichever pushed one: the shown first mate's link keeps a look of its own
+   * the window never wears (docs/view.md, "Several first mates").
+   */
+  private windowPush(channel: PushChannel, payload: unknown): unknown {
+    const ours = channel === "inf:shell:preferences" && this.showsAnother();
+    return ours ? this.preferences.get() : payload;
   }
 
   /** The window here reads everything again, as a view does after a gap. */
@@ -1474,7 +1486,8 @@ export class Shell {
       ...(workDir ? { workDir } : {}),
       // Only the shown first mate's pushes reach the window.
       broadcast: (channel, payload) => {
-        if (this.shownView()?.view === view) this.options.broadcast(channel, payload);
+        if (this.shownView()?.view === view)
+          this.options.broadcast(channel, this.windowPush(channel, payload));
       },
       notifications: this.notificationsOf(id, () => view),
       ...(background ? { background } : {}),

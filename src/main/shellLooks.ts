@@ -42,9 +42,9 @@ export class SwitchablePreferences implements PreferenceSource {
 
 /**
  * One look for every first mate (docs/view.md, "Several first mates"): while
- * the window shows another first mate, its size, theme and keys stay this
- * computer's own first mate's, and only whether the captain's panels run is
- * the shown one's, as that is its own switch.
+ * the window shows another first mate, its size, theme, own styles and themes
+ * and keys stay this computer's own first mate's, and only whether the
+ * captain's panels run is the shown one's, as that is its own switch.
  */
 export class OwnLookOver implements PreferenceSource {
   constructor(

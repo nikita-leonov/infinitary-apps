@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "82ecc1cd88b7ed68"
+  "#your-organizations-certificates":
+    "59b035e615342af2"
   "#reasoning-on-your-own-server":
     "702798c5e936302b"
   "#a-custom-apis-allowance":
@@ -258,6 +260,14 @@ ChatGPT 可以給 Codex 帳號一些已儲存的重設。
 從清單加入的每個模型都會採用伺服器標明的上下文與輸出大小。當伺服器的模型清單沒有標明任何大小時（例如 LiteLLM 伺服器），Infinitary 還會讀取一次 LiteLLM 的模型資訊來取得大小；你輸入的大小一律優先。
 **儲存** 會在船員能使用之前檢查每個模型。
 接著你可以在 **模型** 看板上，選擇船員是否使用這些模型。
+
+### 你組織的憑證 {#your-organizations-certificates}
+
+如果你組織的伺服器使用組織自己的憑證授權單位簽發的憑證，**儲存** 會提示無法驗證伺服器的憑證，並顯示 **組織憑證**。
+在那裡選擇你組織的 CA 憑證檔案：`.pem`、`.crt` 或 `.cer` 檔案，包括 Windows 匯出的二進位格式。
+Infinitary 會列出檔案中的每個 CA 憑證，並說明它排除的每個憑證：伺服器自己的憑證、已過期的憑證或重複的副本。
+勾選 **我核准這些憑證只用於這個私人連線** 並按 **儲存**：只有列出的 CA 憑證會被儲存，也只有這個連線信任它們。
+如果檔案被拒絕，欄位下方的一行會說明原因，例如檔案中含有私密金鑰，或它是 PKCS #7 憑證包。
 
 ### 你自己伺服器上的推理 {#reasoning-on-your-own-server}
 

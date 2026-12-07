@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "82ecc1cd88b7ed68"
+  "#your-organizations-certificates":
+    "59b035e615342af2"
   "#reasoning-on-your-own-server":
     "702798c5e936302b"
   "#a-custom-apis-allowance":
@@ -258,6 +260,14 @@ Gib ihr einen Namen, die Adresse des Servers, einen Schlüssel, falls er einen b
 Jedes Modell, das du aus der Liste hinzufügst, übernimmt die Kontext- und Ausgabegrößen, die der Server angibt. Nennt seine Modellliste keine, wie bei einem LiteLLM-Server, liest Infinitary für die Größen zusätzlich einmal die Modellinformationen von LiteLLM; eine Größe, die du eintippst, gilt immer.
 **Speichern** prüft jedes Modell, bevor deine Crew es nutzen kann.
 Danach wählst du auf der **Modelltafel**, ob deine Crew diese Modelle nutzt.
+
+### Die Zertifikate deiner Organisation {#your-organizations-certificates}
+
+Nutzt der Server deiner Organisation ein Zertifikat ihrer eigenen Zertifizierungsstelle, meldet **Speichern**, dass das Zertifikat des Servers nicht überprüft werden konnte, und zeigt **Zertifikate der Organisation**.
+Wähl dort die CA-Zertifikatsdatei deiner Organisation: eine `.pem`-, `.crt`- oder `.cer`-Datei, auch in der binären Form, die Windows exportiert.
+Infinitary listet jedes CA-Zertifikat der Datei auf und nennt jedes Zertifikat, das es auslässt: das eigene Zertifikat eines Servers, ein abgelaufenes oder eine zweite Kopie.
+Setz das Häkchen bei **Ich gebe diese Zertifikate nur für diese private Verbindung frei** und drück **Speichern**: Nur die aufgelisteten CA-Zertifikate werden gespeichert, und nur diese Verbindung vertraut ihnen.
+Wird die Datei abgelehnt, sagt die Zeile unter dem Feld, warum, etwa weil die Datei einen privaten Schlüssel enthält oder ein PKCS-#7-Paket ist.
 
 ### Denkaufwand auf deinem eigenen Server {#reasoning-on-your-own-server}
 

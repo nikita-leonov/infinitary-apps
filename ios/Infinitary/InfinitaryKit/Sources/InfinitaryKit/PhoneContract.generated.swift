@@ -430,6 +430,7 @@ public enum PhoneAddressRule {
     public static let closers: [Character: Character] = [")": "(", "]": "[", "}": "{"]
     public static let loopbackHosts = ["localhost","127.0.0.1","::1","[::1]"]
     public static let localhostSuffix = ".localhost"
+    public static let homeNetworkIPv4 = "^(?:10(?:\\.\\d{1,3}){3}|192\\.168(?:\\.\\d{1,3}){2}|172\\.(?:1[6-9]|2\\d|3[01])(?:\\.\\d{1,3}){2})$"
 }
 
 public enum PhoneDiagnosticEvent: String, Sendable, CaseIterable {

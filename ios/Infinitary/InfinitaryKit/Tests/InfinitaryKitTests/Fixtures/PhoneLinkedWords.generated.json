@@ -92,6 +92,31 @@
     ]
   },
   {
+    "text": "The phone preview answers at http://192.168.4.174:4173/ and http://10.0.0.8:8080/, not http://172.32.0.1/ or http://10.example.com/.",
+    "parts": [
+      {
+        "type": "text",
+        "value": "The phone preview answers at "
+      },
+      {
+        "type": "url",
+        "value": "http://192.168.4.174:4173/"
+      },
+      {
+        "type": "text",
+        "value": " and "
+      },
+      {
+        "type": "url",
+        "value": "http://10.0.0.8:8080/"
+      },
+      {
+        "type": "text",
+        "value": ", not http://172.32.0.1/ or http://10.example.com/."
+      }
+    ]
+  },
+  {
     "text": "(see https://en.wikipedia.org/wiki/API_(disambiguation)) and [https://openrouter.ai/docs]",
     "parts": [
       {

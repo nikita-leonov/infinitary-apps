@@ -23,7 +23,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "4c841ed740e048d7"
   "#merge-cards":
     "a40769bf23778a27"
   "#things-only-you-can-do":
@@ -198,7 +198,7 @@ Sie funktioniert genauso in einer früheren Karte, in [der ganzen Unterhaltung](
 
 Eine Webadresse in einer Karte öffnet sich in deinem Standardbrowser, wenn du sie anklickst, antippst oder auf ihr Enter drückst.
 Das gilt auch für eine Adresse, die ein Crewmitglied als einfachen Text geschrieben hat, etwa in einem Schritt, der eine Anmeldeseite nennt, auf deinem Computer und auf deinem iPhone oder iPad.
-Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deinem eigenen Computer.
+Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deinem eigenen Computer oder in deinem Heimnetz, etwa http://192.168.1.20:4173/.
 Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.
 

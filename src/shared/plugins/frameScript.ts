@@ -3,6 +3,7 @@ import { OWN_SPELLING, SPELLINGS } from "../codeNames";
 import { TYPING_CONTROL_SELECTOR } from "../keyboardOffer";
 import { KNOWLEDGE_ID_IN_TEXT } from "../knowledge";
 import {
+  HOME_NETWORK_IPV4,
   LOCALHOST_SUFFIX,
   LOOPBACK_HOSTS,
   URL_CLOSERS,
@@ -228,6 +229,7 @@ export const FRAME_BRIDGE_SCRIPT = `(function () {
   var ADDRESS_CLOSERS = ${JSON.stringify(URL_CLOSERS)};
   var LOOPBACK_HOSTS = ${JSON.stringify(LOOPBACK_HOSTS)};
   var LOCALHOST_SUFFIX = ${JSON.stringify(LOCALHOST_SUFFIX)};
+  var HOME_NETWORK = new RegExp(${JSON.stringify(HOME_NETWORK_IPV4)});
   var keys = { known: null, rested: null, quiet: null, lit: null };
   var entries = { known: null };
   var addresses = { on: false };
@@ -958,4 +960,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-+bdwNxT7iCBYGeuNsUaMvmiSEgwM+EbU6EnXCtEXoMc=";
+export const FRAME_BRIDGE_SHA256 = "sha256-eqArBVD4KAFegSR/J64uYEC6LbbFwGyIPtNQcv+nTbA=";

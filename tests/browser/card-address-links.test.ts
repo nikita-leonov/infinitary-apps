@@ -29,7 +29,8 @@ const BODY = `
     <button type="button">https://openrouter.ai/button</button>
     <details><summary>https://openrouter.ai/summary</summary>Folded</details>
     <svg viewBox="0 0 10 10"><text>https://openrouter.ai/drawing</text></svg>
-    Public http://openrouter.ai/plain and openrouter.ai/bare stay words; http://localhost:5173/ opens here.
+    Public http://openrouter.ai/plain, http://172.32.0.1/ and openrouter.ai/bare stay words; http://localhost:5173/ opens here.
+    The phone preview on the home network, http://192.168.4.174:4173/, opens too.
   </p>
   <p id="late"></p>`;
 
@@ -114,6 +115,7 @@ test("a card body's addresses written as words become links whose press posts th
       address("https://en.wikipedia.org/wiki/API_(disambiguation)"),
       address("https://openrouter.ai/neon"),
       address("http://localhost:5173/"),
+      address("http://192.168.4.174:4173/"),
       address("https://openrouter.ai/activity"),
     ]);
   // Linking moves no words: the step reads as written, its period outside the link.

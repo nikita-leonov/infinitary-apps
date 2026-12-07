@@ -80,7 +80,7 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     if (url.protocol === "https:") return true;
     if (url.protocol !== "http:") return false;
     var host = url.hostname.toLowerCase();
-    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX;
+    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX || HOME_NETWORK.test(host);
   }
   // Links the addresses in a text node; answers the text nodes left around them.
   function linkAddresses(node) {

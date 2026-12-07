@@ -150,6 +150,7 @@ try {
       "I kept your harbour reply with this chart. Its survey is at https://www.charts.noaa.gov/ChartCatalog/, and the older copy at http://www.charts.noaa.gov/old.",
       "PR is up: https://github.com/acme/repo.",
       "Run it at http://localhost:5173/ or http://127.0.0.1:8080/health, or http://[::1]:3000/; the preview is http://app.localhost:5173/ and not http://localhost.example.com/.",
+      "The phone preview answers at http://192.168.4.174:4173/ and http://10.0.0.8:8080/, not http://172.32.0.1/ or http://10.example.com/.",
       "(see https://en.wikipedia.org/wiki/API_(disambiguation)) and [https://openrouter.ai/docs]",
       "打开 https://openrouter.ai/settings/keys。然后登录（https://openrouter.ai/docs）",
       "Tracked at https://acme.atlassian.net/browse/INF-12 as INF-12.",

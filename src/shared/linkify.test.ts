@@ -111,6 +111,24 @@ describe("isSafeCardHref", () => {
     expect(isSafeCardHref("//app.localhost/x")).toBe(false);
   });
 
+  // A card's link to a phone preview served on the home network opened nothing on desktop or iPhone.
+  it("allows http to private home-network IPv4 addresses", () => {
+    expect(isSafeCardHref("http://192.168.4.174:4173/")).toBe(true);
+    expect(isSafeCardHref("http://10.0.0.8:8080/health")).toBe(true);
+    expect(isSafeCardHref("http://172.16.0.1/")).toBe(true);
+    expect(isSafeCardHref("http://172.31.255.254/")).toBe(true);
+  });
+
+  it("rejects public IPv4 next to the private ranges and names that only start with their digits", () => {
+    expect(isSafeCardHref("http://172.15.0.1/")).toBe(false);
+    expect(isSafeCardHref("http://172.32.0.1/")).toBe(false);
+    expect(isSafeCardHref("http://192.169.0.1/")).toBe(false);
+    expect(isSafeCardHref("http://11.0.0.1/")).toBe(false);
+    expect(isSafeCardHref("http://10.example.com/")).toBe(false);
+    expect(isSafeCardHref("http://192.168.1.1.evil.com/")).toBe(false);
+    expect(isSafeCardHref("http://192.168.1.1@evil.com/")).toBe(false);
+  });
+
   it("rejects public http and non-http schemes", () => {
     expect(isSafeCardHref("http://example.com")).toBe(false);
     expect(isSafeCardHref("javascript:alert(1)")).toBe(false);

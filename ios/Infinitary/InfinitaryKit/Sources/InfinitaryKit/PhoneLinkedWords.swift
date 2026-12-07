@@ -51,11 +51,14 @@ public enum PhoneLinkedWords {
         return depth < 0
     }
 
-    /// The safe opener's rule: any https address, and http only to this device's own loopback names.
+    /// The safe opener's rule: any https address, and http only to this device's own loopback names or a private
+    /// home-network IPv4 address.
     public static func opens(_ address: String) -> Bool {
         guard let url = URL(string: address), let scheme = url.scheme?.lowercased(), let host = url.host?.lowercased(),
               !host.isEmpty else { return false }
         if scheme == "https" { return true }
-        return scheme == "http" && (PhoneAddressRule.loopbackHosts.contains(host) || host.hasSuffix(PhoneAddressRule.localhostSuffix))
+        return scheme == "http"
+            && (PhoneAddressRule.loopbackHosts.contains(host) || host.hasSuffix(PhoneAddressRule.localhostSuffix)
+                || host.range(of: PhoneAddressRule.homeNetworkIPv4, options: .regularExpression) != nil)
     }
 }

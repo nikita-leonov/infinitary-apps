@@ -27,9 +27,17 @@ const URL_RE = new RegExp(URL_IN_TEXT, "gi");
 export const URL_TRAILING_PUNCTUATION = ".,;:!?'";
 /** Each closing bracket an address keeps only when the address opened it: "(see https://x.dev/a)". */
 export const URL_CLOSERS: Readonly<Record<string, string>> = { ")": "(", "]": "[", "}": "{" };
-/** The hosts plain http may reach from a card: this computer, and genuine `.localhost` names under `LOCALHOST_SUFFIX`. */
+/** The hosts plain http may reach from a card on this computer, beside genuine `.localhost` names under `LOCALHOST_SUFFIX` and the home-network addresses `HOME_NETWORK_IPV4` matches. */
 export const LOOPBACK_HOSTS: readonly string[] = ["localhost", "127.0.0.1", "::1", "[::1]"];
 export const LOCALHOST_SUFFIX = ".localhost";
+/**
+ * The private IPv4 addresses (RFC 1918: 10/8, 172.16/12, 192.168/16) plain http may also reach from a card, as a
+ * whole-host pattern: a server on the person's own home or office network, such as a phone preview at
+ * http://192.168.1.20:4173/, which serves no https. A name that only starts with such digits never matches.
+ */
+export const HOME_NETWORK_IPV4 =
+  "^(?:10(?:\\.\\d{1,3}){3}|192\\.168(?:\\.\\d{1,3}){2}|172\\.(?:1[6-9]|2\\d|3[01])(?:\\.\\d{1,3}){2})$";
+const HOME_NETWORK_RE = new RegExp(HOME_NETWORK_IPV4);
 
 function unmatchedCloser(value: string, open: string, close: string): boolean {
   let depth = 0;
@@ -59,9 +67,9 @@ export function trimTrailingUrlPunctuation(raw: string): { url: string; trailing
 
 /**
  * Card-link allowlist shared by the markdown renderer and main's
- * open-external gate: any https, plus http loopback and genuine
- * dot-delimited `.localhost` subdomains. javascript:, file:, and other
- * schemes stay closed.
+ * open-external gate: any https, plus http loopback, genuine
+ * dot-delimited `.localhost` subdomains and private home-network IPv4
+ * addresses. javascript:, file:, and other schemes stay closed.
  */
 export function isSafeCardHref(value: string): boolean {
   try {
@@ -69,7 +77,11 @@ export function isSafeCardHref(value: string): boolean {
     if (url.protocol === "https:") return true;
     if (url.protocol === "http:") {
       const host = url.hostname.toLowerCase();
-      return LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX);
+      return (
+        LOOPBACK_HOSTS.includes(host) ||
+        host.endsWith(LOCALHOST_SUFFIX) ||
+        HOME_NETWORK_RE.test(host)
+      );
     }
     return false;
   } catch {

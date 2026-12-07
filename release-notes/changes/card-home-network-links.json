@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "card-home-network-links",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Card links to your home network now open",
+      "body": "A link in a card to a plain http:// address on your home or office network, such as a phone preview at http://192.168.1.20:4173/, now opens in your browser on your computer and on your iPhone or iPad. Before, such a link was refused and opened nothing.",
+      "noPicture": "The card looks the same; a click on such a link now opens the browser.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -40,7 +40,7 @@ import {
   STANDBY_PHONE_TAKE_OVER,
   standbyPhoneOrders,
 } from "@shared/standbyPhone";
-import { worktreesDirOf } from "@shared/work";
+import { placedTaskFolders, worktreesDirOf } from "@shared/work";
 import { isBrowserOrderChannel } from "@shared/workBrowsers";
 import {
   downloadOrders,
@@ -283,6 +283,7 @@ export type StartHelperOptions = {
    */
   conversations?: (options: {
     dataDir: string;
+    tasks: PlacedTasks;
     placedClaudePolicy?: string;
     load?: LoadLine;
     leftBehind?: LeftBehindHere;
@@ -494,7 +495,9 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   });
   // What this computer's finished tasks left (docs/leftover-programs.md,
   // "What a close leaves"), which the home lists and a cleanup look acts on.
-  const placedTasks = new PlacedTasks(dataDir);
+  // The one PlacedTasks of this run, which the conversations write through,
+  // so the open tasks it keeps in memory see every close (docs/helper.md).
+  const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
   const leftBehind = leftBehindHere({
     tasksDir: placedTasks.tasksDir,
     closed: (task) => placedTasks.has(task) && placedTasks.state(task).closed,
@@ -522,13 +525,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         { path: worktreesDirOf(dataDir), location: { kind: "work-area" } },
       ],
       tasks: () =>
-        placedTasks
-          .list()
-          .filter((task) => !placedTasks.state(task).closed)
-          .map((task) => ({
-            taskId: task,
-            ...placedTasks.folders(task),
-          })),
+        placedTasks.open().map((task) => ({
+          taskId: task,
+          ...placedTaskFolders(placedTasks.tasksDir, task),
+        })),
     },
     observed: (observation, processes, started, window, cpuWindow) =>
       loadLine.observe(observation, processes, started, window, cpuWindow),
@@ -712,6 +712,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           (async (start) => (await import("./conversations")).startConversations(start))
         )({
           dataDir,
+          tasks: placedTasks,
           ...(placedClaudePolicy ? { placedClaudePolicy } : {}),
           load: loadLine,
           leftBehind,

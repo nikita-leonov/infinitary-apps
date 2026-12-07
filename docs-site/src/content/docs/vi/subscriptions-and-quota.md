@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "82ecc1cd88b7ed68"
+  "#your-organizations-certificates":
+    "59b035e615342af2"
   "#reasoning-on-your-own-server":
     "702798c5e936302b"
   "#a-custom-apis-allowance":
@@ -253,6 +255,14 @@ Nếu tổ chức của bạn chạy máy chủ AI riêng, hãy chọn **API tù
 Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ cảnh và đầu ra mà máy chủ nêu. Khi danh sách mô hình của máy chủ không nêu kích thước nào, như máy chủ LiteLLM, Infinitary đọc thêm thông tin mô hình của LiteLLM một lần để lấy kích thước; kích thước bạn tự nhập luôn được giữ nguyên.
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
+
+### Chứng chỉ của tổ chức bạn {#your-organizations-certificates}
+
+Nếu máy chủ của tổ chức bạn dùng chứng chỉ do cơ quan cấp chứng chỉ riêng của tổ chức cấp, **Lưu** sẽ báo không xác minh được chứng chỉ của máy chủ và hiện **Chứng chỉ tổ chức**.
+Hãy chọn tệp chứng chỉ CA của tổ chức bạn ở đó: tệp `.pem`, `.crt` hoặc `.cer`, kể cả dạng nhị phân mà Windows xuất ra.
+Infinitary liệt kê từng chứng chỉ CA trong tệp và nêu tên từng chứng chỉ bị bỏ ra: chứng chỉ riêng của một máy chủ, chứng chỉ đã hết hạn hoặc một bản sao thứ hai.
+Đánh dấu **Tôi chỉ chấp thuận các chứng chỉ này cho kết nối riêng tư này** rồi nhấn **Lưu**: chỉ các chứng chỉ CA trong danh sách được lưu, và chỉ kết nối này tin cậy chúng.
+Nếu tệp bị từ chối, dòng dưới trường sẽ nói lý do, chẳng hạn tệp có khóa riêng tư hoặc là một gói PKCS #7.
 
 ### Suy luận trên máy chủ riêng của bạn {#reasoning-on-your-own-server}
 

@@ -24709,6 +24709,45 @@
           },
           "suggestion": {
             "type": "string"
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "server",
+                    "expired",
+                    "duplicate"
+                  ]
+                }
+              },
+              "required": [
+                "subject",
+                "reason"
+              ]
+            }
+          },
+          "pem": {
+            "type": "string"
+          },
+          "certificateRefusal": {
+            "type": "string",
+            "enum": [
+              "unreadable",
+              "private-key",
+              "pkcs7",
+              "server-only",
+              "expired",
+              "too-many",
+              "duplicate",
+              "too-large"
+            ]
           }
         },
         "required": [
@@ -38633,6 +38672,45 @@
           },
           "suggestion": {
             "type": "string"
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "server",
+                    "expired",
+                    "duplicate"
+                  ]
+                }
+              },
+              "required": [
+                "subject",
+                "reason"
+              ]
+            }
+          },
+          "pem": {
+            "type": "string"
+          },
+          "certificateRefusal": {
+            "type": "string",
+            "enum": [
+              "unreadable",
+              "private-key",
+              "pkcs7",
+              "server-only",
+              "expired",
+              "too-many",
+              "duplicate",
+              "too-large"
+            ]
           }
         },
         "required": [
@@ -161251,6 +161329,45 @@
             },
             "suggestion": {
               "type": "string"
+            },
+            "skipped": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "server",
+                      "expired",
+                      "duplicate"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject",
+                  "reason"
+                ]
+              }
+            },
+            "pem": {
+              "type": "string"
+            },
+            "certificateRefusal": {
+              "type": "string",
+              "enum": [
+                "unreadable",
+                "private-key",
+                "pkcs7",
+                "server-only",
+                "expired",
+                "too-many",
+                "duplicate",
+                "too-large"
+              ]
             }
           },
           "required": [
